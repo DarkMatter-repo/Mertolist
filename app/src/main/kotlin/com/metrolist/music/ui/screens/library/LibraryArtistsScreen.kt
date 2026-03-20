@@ -144,7 +144,7 @@ fun LibraryArtistsScreen(
     val filteredArtists = remember(artists, normalizedQuery) {
         artists.filter { artist ->
             matchesNormalizedQuery(normalizedQuery, artist.artist.name)
-        }
+        }.distinctBy { it.id }
     }
 
     val lazyListState = rememberLazyListState()
@@ -168,7 +168,6 @@ fun LibraryArtistsScreen(
             isSearchActive = isSearchActive,
             searchQuery = searchQuery,
             onSearchQueryChange = viewModel::updateSearchQuery,
-            onClose = { viewModel.updateSearchQuery("") },
             onBack = {
                 isSearchActive = false
                 viewModel.updateSearchQuery("")
@@ -281,7 +280,7 @@ fun LibraryArtistsScreen(
                         }
 
                         items(
-                            items = artists.distinctBy { it.id },
+                            items = artists,
                             key = { it.id },
                             contentType = { CONTENT_TYPE_ARTIST },
                         ) { artist ->
@@ -341,7 +340,7 @@ fun LibraryArtistsScreen(
                         }
 
                         items(
-                            items = artists.distinctBy { it.id },
+                            items = artists,
                             key = { it.id },
                             contentType = { CONTENT_TYPE_ARTIST },
                         ) { artist ->
